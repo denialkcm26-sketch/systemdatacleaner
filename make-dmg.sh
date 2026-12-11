@@ -22,7 +22,7 @@ mkdir -p "$SRC"
 cp -R "$APP" "$SRC/"
 
 if command -v create-dmg >/dev/null 2>&1 && [[ -f assets/dmg-background.png ]]; then
-  echo "Making a styled DMG…"
+  echo "Making a styled DMG..."
   # Combine the normal and Retina backgrounds into one image
   tiffutil -cathidpicheck assets/dmg-background.png "assets/dmg-background@2x.png" \
     -out build/dmg-background.tiff >/dev/null 2>&1 || cp assets/dmg-background.png build/dmg-background.tiff
@@ -40,7 +40,7 @@ if command -v create-dmg >/dev/null 2>&1 && [[ -f assets/dmg-background.png ]]; 
 fi
 
 if [[ ! -f "$DMG" ]]; then
-  echo "Making a plain DMG…"
+  echo "Making a plain DMG..."
   ln -s /Applications "$SRC/Applications"
   hdiutil create -volname "Safe Clean" -srcfolder "$SRC" -ov -format UDZO "$DMG"
 fi
@@ -50,7 +50,7 @@ if [[ -n "${SIGN_IDENTITY:-}" ]]; then
 fi
 
 if [[ -n "${NOTARY_APPLE_ID:-}" && -n "${NOTARY_TEAM_ID:-}" && -n "${NOTARY_PASSWORD:-}" ]]; then
-  echo "Sending to Apple for notarization (takes a few minutes)…"
+  echo "Sending to Apple for notarization (takes a few minutes)..."
   xcrun notarytool submit "$DMG" \
     --apple-id "$NOTARY_APPLE_ID" --team-id "$NOTARY_TEAM_ID" --password "$NOTARY_PASSWORD" --wait
   xcrun stapler staple "$DMG"
