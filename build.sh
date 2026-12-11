@@ -23,7 +23,7 @@ rm -rf "$APP" build/obj build/AppIcon.iconset
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" build/obj
 
 for ARCH in arm64 x86_64; do
-  echo "Compiling for $ARCH…"
+  echo "Compiling for ${ARCH}..."
   xcrun --sdk macosx swiftc -O -parse-as-library \
     -target "$ARCH-apple-macos13.0" \
     Sources/SafeClean.swift \
@@ -33,7 +33,7 @@ lipo -create build/obj/SafeClean-arm64 build/obj/SafeClean-x86_64 \
   -output "$APP/Contents/MacOS/SafeClean"
 
 if [[ -f assets/AppIcon.png ]]; then
-  echo "Making the app icon…"
+  echo "Making the app icon..."
   ICONSET=build/AppIcon.iconset
   mkdir -p "$ICONSET"
   for SIZE in 16 32 128 256 512; do
